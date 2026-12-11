@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: anera-server
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: echo "ANERA uses only the Python standard library"
+    startCommand: 'ANERA_PORT="${PORT:-10000}" python server/server.py'
+    healthCheckPath: /api/network/info
